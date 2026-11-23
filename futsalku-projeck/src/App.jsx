@@ -4,6 +4,7 @@ import Tentang from './components/Tentang'
 import Lapangan from './components/Lapangan'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
+import Counter from './components/Counter'
 
 function App() {
   return (
@@ -15,6 +16,12 @@ function App() {
         <Tentang />
         <Lapangan />
         <Booking />
+        <section id="latihan" className="px-6 py-16 md:px-10">
+          <div className="mx-auto max-w-4xl space-y-6">
+            <h2 className="text-2xl font-bold">Latihan Hooks</h2>
+            <Counter />
+          </div>
+        </section>
       </main>
 
       <Footer />
