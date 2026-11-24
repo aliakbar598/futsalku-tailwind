@@ -19,6 +19,9 @@ function DaftarPenyewa() {
 
     async function ambilPenyewa() {
       try {
+        // SEMENTARA: jeda 2 detik supaya tulisan "Memuat" kelihatan di video. Hapus setelah rekaman.
+        await new Promise((selesai) => setTimeout(selesai, 2000))
+
         const respon = await fetch('https://jsonplaceholder.typicode.com/users', {
           signal: pembatal.signal,
         })
