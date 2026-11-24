@@ -21,7 +21,6 @@ function App() {
 
         <section id="latihan" className="px-6 py-16 md:px-10">
           <div className="mx-auto max-w-4xl space-y-6">
-            <h2 className="text-2xl font-bold">Latihan Hooks</h2>
             <Counter />
             <TodoList />
             <DaftarPenyewa />
