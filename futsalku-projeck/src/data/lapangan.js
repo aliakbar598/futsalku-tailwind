@@ -1,16 +1,34 @@
-// Data lapangan dipakai di beberapa komponen, jadi ditaruh di satu tempat
 export const daftarLapangan = [
-  { id: 1, nama: 'Lapangan A', deskripsi: 'Rumput sintetis, outdoor.', harga: 120000 },
-  { id: 2, nama: 'Lapangan B', deskripsi: 'Lantai vinyl, indoor.', harga: 150000 },
-  { id: 3, nama: 'Lapangan C', deskripsi: 'Rumput sintetis, cocok untuk latihan.', harga: 100000 },
+  {
+    id: 1,
+    nama: 'Lapangan A',
+    jenis: 'Outdoor',
+    deskripsi: 'Rumput sintetis, outdoor.',
+    harga: 120000,
+    fasilitas: ['Rumput sintetis', 'Lampu sorot', 'Tempat duduk penonton'],
+  },
+  {
+    id: 2,
+    nama: 'Lapangan B',
+    jenis: 'Indoor',
+    deskripsi: 'Lantai vinyl, indoor.',
+    harga: 150000,
+    fasilitas: ['Lantai vinyl', 'Ruangan ber-AC', 'Ruang ganti'],
+  },
+  {
+    id: 3,
+    nama: 'Lapangan C',
+    jenis: 'Outdoor',
+    deskripsi: 'Rumput sintetis, cocok untuk latihan.',
+    harga: 100000,
+    fasilitas: ['Rumput sintetis', 'Lampu sorot', 'Area parkir'],
+  },
 ]
 
-// Contoh: 120000 -> "Rp120.000"
 export function formatRupiah(angka) {
   return `Rp${angka.toLocaleString('id-ID')}`
 }
 
-// Contoh: 9 -> "09.00"
 export function formatJam(jam) {
   return `${String(jam).padStart(2, '0')}.00`
 }
