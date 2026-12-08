@@ -4,7 +4,7 @@ import Footer from './Footer'
 
 function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-green-50 font-serif leading-relaxed text-green-950">
+    <div className="flex min-h-screen flex-col bg-mist font-sans text-ink">
       <Header />
       <main className="flex-1">
         <Outlet />

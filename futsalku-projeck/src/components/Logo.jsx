@@ -1,11 +1,9 @@
-function Logo({ className = '' }) {
+function Logo() {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-700 text-xs font-bold text-green-50 sm:h-10 sm:w-10 sm:text-base">
-        FK
-      </span>
-      <span className="text-base font-bold sm:text-xl">FutsalKu</span>
-    </div>
+    <span className="flex items-center gap-3">
+      <span className="grid size-11 place-items-center rounded-xl bg-pitch font-display text-xl text-lime">FK</span>
+      <span className="font-display text-2xl uppercase tracking-wide">FutsalKu</span>
+    </span>
   )
 }
 
