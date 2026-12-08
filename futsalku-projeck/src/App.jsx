@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Beranda from './pages/Beranda'
@@ -12,14 +13,30 @@ import Kontak from './pages/Kontak'
 import Persiapan from './pages/Persiapan'
 
 function App() {
-  const [pesanan, setPesanan] = useState([])
+  // Mengambil data pesanan yang tersimpan di browser
+  const [pesanan, setPesanan] = useState(() => {
+    try {
+      const dataTersimpan = localStorage.getItem('pesananFutsalKu')
+      return dataTersimpan ? JSON.parse(dataTersimpan) : []
+    } catch (error) {
+      console.error('Gagal membaca data pesanan:', error)
+      return []
+    }
+  })
+
+  // Menyimpan pesanan setiap kali datanya berubah
+  useEffect(() => {
+    localStorage.setItem('pesananFutsalKu', JSON.stringify(pesanan))
+  }, [pesanan])
 
   function tambahPesanan(baru) {
-    setPesanan([...pesanan, baru])
+    setPesanan((pesananSebelumnya) => [...pesananSebelumnya, baru])
   }
 
   function batalkanPesanan(id) {
-    setPesanan(pesanan.filter((p) => p.id !== id))
+    setPesanan((pesananSebelumnya) =>
+      pesananSebelumnya.filter((p) => p.id !== id)
+    )
   }
 
   return (
